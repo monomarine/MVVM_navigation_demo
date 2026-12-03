@@ -32,9 +32,10 @@ namespace MVVM_navigation_demo
             };
 
             var navigation = new NavigationStore();
+            var dialogService = new DialogService();
             var mainVM = new MainViewModel(navigation);
 
-            navigation.Navigate(new TasksViewModel(tasks, navigation));
+            navigation.Navigate(new TasksViewModel(tasks, navigation, dialogService));
 
             new MainWindow(mainVM).Show();
         }

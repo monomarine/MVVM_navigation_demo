@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using MVVM_navigation_demo.Models;
 using MVVM_navigation_demo.Servises;
+using MVVM_navigation_demo.Servises.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -12,15 +13,18 @@ namespace MVVM_navigation_demo.ViewModels
     public partial class TasksViewModel : ObservableObject
     {
         private readonly NavigationStore _navigation;
+        private readonly IDialogService _dialogService;
         private readonly ObservableCollection<TaskItem> _tasks;
         public ObservableCollection<TaskItem> Tasks { get; }
 
         public TasksViewModel(ObservableCollection<TaskItem> tasks,
-            NavigationStore nav)
+            NavigationStore nav,
+            IDialogService serv)
         {
             _navigation = nav;
             _tasks = tasks;
             Tasks = tasks;
+            _dialogService = serv;
         }
 
         [ObservableProperty]
@@ -40,13 +44,9 @@ namespace MVVM_navigation_demo.ViewModels
         [RelayCommand]
         private void AddTask()
         {
-            var newTask = new TaskItem
-            {
-                Title = "новая заметка",
-                Content = ""
-            };
-
-            _tasks.Add(newTask);
+            var newTask = _dialogService.ShowCreateTaskDialog();
+            if(newTask != null) 
+               _tasks.Add(newTask);
         }
     }
 }
