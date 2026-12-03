@@ -4,15 +4,27 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MVVM_navigation_demo"
+        xmlns:views ="clr-namespace:MVVM_navigation_demo.Views"
+        xmlns:vm ="clr-namespace:MVVM_navigation_demo.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:TaskEditViewModel}">
+            <views:EditaskView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TasksViewModel}">
+            <views:TasksView/>
+        </DataTemplate>
+    </Window.Resources>
 
     <DockPanel>
         <Button DockPanel.Dock="Top"
                 Content="Назад"
+                Command="{Binding GoBackCommand}"
                 HorizontalAlignment="Left"
                 Margin="8" />
 
-        <ContentControl/>
+        <ContentControl Content="{Binding CurrentVM}"/>
     </DockPanel>
 </Window>

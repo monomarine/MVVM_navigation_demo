@@ -5,12 +5,12 @@ using System.Text;
 
 namespace MVVM_navigation_demo.Models
 {
-    internal partial class TaskItem : ObservableObject
+    public partial class TaskItem : ObservableObject
     {
         [ObservableProperty]
-        private string _title;
+        private string _title = "";
         [ObservableProperty]
-        private string _content;
+        private string _content = "";
         private DateTime CreationalTime { get; } = DateTime.Now;
 
     }
