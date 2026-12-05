@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MVVM_navigation_demo.Models;
-using MVVM_navigation_demo.Servises;
-using MVVM_navigation_demo.Servises.Interfaces;
+using MVVM_navigation_demo.Services;
+using MVVM_navigation_demo.Services.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

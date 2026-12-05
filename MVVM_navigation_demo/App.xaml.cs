@@ -1,5 +1,5 @@
 ﻿
-using MVVM_navigation_demo.Servises;
+using MVVM_navigation_demo.Services;
 using MVVM_navigation_demo.ViewModels;
 using System.Windows;
 
@@ -17,6 +17,7 @@ namespace MVVM_navigation_demo
 
             var mainWindow = new MainWindow();
             mainWindow.DataContext = mainVM;
+
             mainWindow.Show();
         }
     }

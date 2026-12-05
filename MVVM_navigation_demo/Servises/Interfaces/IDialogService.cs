@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace MVVM_navigation_demo.Servises.Interfaces
+namespace MVVM_navigation_demo.Services.Interfaces
 {
     public interface IDialogService
     {
