@@ -1,34 +1,18 @@
-﻿using MVVM_navigation_demo.Models;
-using MVVM_navigation_demo.Servises.Interfaces;
-using MVVM_navigation_demo.ViewModels;
-using MVVM_navigation_demo.Views;
+﻿using MVVM_navigation_demo.Servises.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace MVVM_navigation_demo.Servises
 {
-    public class DialogService : IDialogService
+    internal class DialogService : IDialogService
     {
-        public TaskItem? ShowCreateTaskDialog()
+        public void ShowMessage(string message)
         {
-            var dialogViewModel = new CreateTaskViewModel();
-            var dialog = new CreateTaskDialog
-            {
-                DataContext = dialogViewModel,
-                Owner = Application.Current.MainWindow,
-            };
-
-            return dialog.ShowDialog () == true 
-                ?
-                new TaskItem
-                {
-                    Title = dialogViewModel.Title,
-                    Content = dialogViewModel.Content,
-                }
-                :
-                null;
+            MessageBox.Show(message);
         }
     }
 }
