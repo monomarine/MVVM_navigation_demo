@@ -1,39 +1,104 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MVVM_navigation_demo.Models;
 using MVVM_navigation_demo.Servises;
+using MVVM_navigation_demo.Servises.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
 using System.Text;
 
 namespace MVVM_navigation_demo.ViewModels
 {
-    public partial class MainViewModel :ObservableObject
+    public partial class MainViewModel : ObservableObject
     {
-        private readonly NavigationStore _navigation;
-        public ObservableObject CurrentVM { get; private set; }
+        private readonly IDialogService _dialogService;
+        public ObservableCollection<TimeEntry> Entries { get; }
 
-        public MainViewModel(NavigationStore navigation)
+
+        [ObservableProperty] private string _newProject = "";
+        [ObservableProperty] private string _newDescription = "";
+        
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(AddEntryCommand))]
+        private decimal _newHours;
+
+        [ObservableProperty]
+        [NotifyCanExecuteChangedFor(nameof(AddEntryCommand))]
+        private decimal _newHourlyRate;
+
+        [ObservableProperty] private decimal _totalHours;
+        [ObservableProperty] private decimal _totalIncome;
+        public MainViewModel(IDialogService dialogService)
         {
-            _navigation = navigation;
-            CurrentVM = navigation.CurrentVM;
-
-            _navigation.PropertyChanged += (_, e) =>
+            _dialogService = dialogService;
+            Entries = new ObservableCollection<TimeEntry>
             {
-                if (e.PropertyName == nameof(NavigationStore.CurrentVM) ||
-                    e.PropertyName == nameof(NavigationStore.CanGoBack))
-                {
-                    CurrentVM = _navigation.CurrentVM;
-                    OnPropertyChanged(nameof(CurrentVM));
-                    GoBackCommand.NotifyCanExecuteChanged();
-                }
-            };
+                new TimeEntry {Project = "Разработка", Description = "Написание кода", Hours = 5, HourlyRate = 1000 },
+                new TimeEntry { Project = "Дизайн", Description = "Отрисовка макета", Hours = 3, HourlyRate = 800 },
+                new TimeEntry { Project = "Тестирование", Description = "Поиск багов", Hours = 2, HourlyRate = 1200 }
 
+            };
+            UpdateTotals();
         }
 
-        [RelayCommand] 
-        private void GoBack() => _navigation.GoBack();
-        private bool CanGoBack => _navigation.CanGoBack;
 
-        
+        private void UpdateTotals()
+        {
+            TotalHours = Entries.Sum(x => x.Hours);
+            TotalIncome = Entries.Sum(x => x.Earnings);
+        }
+
+        [RelayCommand(CanExecute = nameof(CanAddEntry))]
+        private void AddEntry()
+        {
+            TimeEntry entry = new TimeEntry();
+            entry.Project = NewProject;
+            entry.Description = NewDescription;
+            entry.Hours = NewHours;
+            entry.HourlyRate = NewHourlyRate;
+
+            Entries.Add(entry);
+            UpdateTotals();
+
+            NewProject = "";
+            NewDescription = "";
+            NewHours = 0;
+            NewHourlyRate = 0;
+        }
+        private bool CanAddEntry()
+        {
+            return !string.IsNullOrWhiteSpace(NewProject) && NewHours > 0;
+        }
+
+        [ObservableProperty] private TimeEntry? _selectedEntry;
+
+        [RelayCommand]
+        private void DeleteEntry()
+        {
+            if (SelectedEntry == null)
+            {
+                _dialogService.ShowMessage("Сначала выберите задачу в списке!");
+                return;
+            }
+
+            Entries.Remove(SelectedEntry);
+            SelectedEntry = null;
+            UpdateTotals();
+        }
+
+
+
+        [RelayCommand]
+        private void ResetForm()
+        {
+            NewProject = "";
+            NewDescription = "";
+            NewHours = 0;
+            NewHourlyRate = 0;
+
+        }
     }
 }

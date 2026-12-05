@@ -7,6 +7,7 @@ namespace MVVM_navigation_demo.Servises.Interfaces
 {
     public interface IDialogService
     {
-        TaskItem? ShowCreateTaskDialog();
+
+        void ShowMessage(string message);
     }
 }

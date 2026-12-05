@@ -17,10 +17,9 @@ namespace MVVM_navigation_demo
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow(MainViewModel vm)
+        public MainWindow()
         {
             InitializeComponent();
-            DataContext = vm;
         }
     }
 }
