@@ -7,11 +7,12 @@ namespace MVVM_navigation_demo.Models
 {
     public partial class TaskItem : ObservableObject
     {
+        public int Id { get; set; } //автоматом первичный ключ
         [ObservableProperty]
         private string _title = "";
         [ObservableProperty]
         private string _content = "";
-        private DateTime CreationalTime { get; } = DateTime.Now;
+        public DateTime CreationalTime { get; set; } = DateTime.UtcNow;
 
     }
 }

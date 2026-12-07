@@ -15,27 +15,12 @@ namespace MVVM_navigation_demo
     {
         protected override void OnStartup(StartupEventArgs e)
         {
-
-
-            var tasks = new ObservableCollection<TaskItem>
-            {
-                new TaskItem()
-                {
-                    Title = "task1",
-                    Content = "Content1"
-                },
-                new TaskItem()
-                {
-                    Title = "task2",
-                    Content = "Content2"
-                }
-            };
-
             var navigation = new NavigationStore();
             var dialogService = new DialogService();
             var mainVM = new MainViewModel(navigation);
+            var tasksService = new TaskItemService();
 
-            navigation.Navigate(new TasksViewModel(tasks, navigation, dialogService));
+            navigation.Navigate(new TasksViewModel(navigation, dialogService, tasksService));
 
             new MainWindow(mainVM).Show();
         }

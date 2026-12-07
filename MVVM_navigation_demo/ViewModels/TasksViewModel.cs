@@ -14,17 +14,19 @@ namespace MVVM_navigation_demo.ViewModels
     {
         private readonly NavigationStore _navigation;
         private readonly IDialogService _dialogService;
-        private readonly ObservableCollection<TaskItem> _tasks;
-        public ObservableCollection<TaskItem> Tasks { get; }
+        private readonly ObservableCollection<TaskItem> _tasks = new();
+        private readonly TaskItemService _tasksService;
+        public ObservableCollection<TaskItem> Tasks { get; } 
 
-        public TasksViewModel(ObservableCollection<TaskItem> tasks,
-            NavigationStore nav,
-            IDialogService serv)
+        public TasksViewModel(NavigationStore nav,
+            IDialogService serv,
+            TaskItemService serv2)
         {
             _navigation = nav;
-            _tasks = tasks;
-            Tasks = tasks;
             _dialogService = serv;
+            _tasksService = serv2;
+            _ =  LoadData();
+            Tasks = _tasks;
         }
 
         [ObservableProperty]
@@ -36,17 +38,30 @@ namespace MVVM_navigation_demo.ViewModels
             if (SelectedTask == null) return;
 
             //TODO открыть VM для отображения содержимого заметки
-            var editVM = new TaskEditViewModel( SelectedTask, _navigation);
+            var editVM = new TaskEditViewModel( SelectedTask, _navigation, _tasksService);
             _navigation.Navigate(editVM);
 
         }
 
         [RelayCommand]
-        private void AddTask()
+        private async Task AddTask()
         {
             var newTask = _dialogService.ShowCreateTaskDialog();
-            if(newTask != null) 
-               _tasks.Add(newTask);
+            if (newTask != null)
+            {
+                await _tasksService.AddTaskItem(newTask);
+                _tasks.Add(newTask);
+            }
+        }
+
+        private async Task LoadData()
+        {
+            var data = await _tasksService.GetAllTaskItemsAsync();
+            if(data != null)
+            {
+                foreach (var d in data)
+                    _tasks.Add(d);
+            }
         }
     }
 }
