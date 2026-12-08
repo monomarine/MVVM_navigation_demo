@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MVVM_navigation_demo.Models;
+using MVVM_navigation_demo.Servises.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace MVVM_navigation_demo.Servises
 {
-    public class TaskItemService
+    public class TaskItemService : ITaskItemService
     {
         //CRUD
         public async Task<List<TaskItem>> GetAllTaskItemsAsync() //список всех задач

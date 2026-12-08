@@ -15,12 +15,12 @@ namespace MVVM_navigation_demo.ViewModels
         private readonly NavigationStore _navigation;
         private readonly IDialogService _dialogService;
         private readonly ObservableCollection<TaskItem> _tasks = new();
-        private readonly TaskItemService _tasksService;
+        private readonly ITaskItemService _tasksService;
         public ObservableCollection<TaskItem> Tasks { get; } 
 
         public TasksViewModel(NavigationStore nav,
             IDialogService serv,
-            TaskItemService serv2)
+            ITaskItemService serv2)
         {
             _navigation = nav;
             _dialogService = serv;

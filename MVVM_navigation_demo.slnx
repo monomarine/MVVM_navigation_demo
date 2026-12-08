@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="MVVM_navigation_demo.Tests/MVVM_navigation_demo.Tests.csproj" Id="bcb68066-0a36-45ab-aaa2-bcffd25dc57a" />
   <Project Path="MVVM_navigation_demo/MVVM_navigation_demo.csproj" />
 </Solution>

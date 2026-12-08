@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using MVVM_navigation_demo.Models;
 using MVVM_navigation_demo.Servises;
+using MVVM_navigation_demo.Servises.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,14 +14,14 @@ namespace MVVM_navigation_demo.ViewModels
     {
         private readonly NavigationStore _navigation;
         private readonly TaskItem _task;
-        private readonly TaskItemService _tasksService;
+        private readonly ITaskItemService _tasksService;
         [ObservableProperty]  private string _editTitle;
         [ObservableProperty]  private string _editContent;
 
 
 
         public TaskEditViewModel(TaskItem task, NavigationStore nav,
-            TaskItemService serv)
+            ITaskItemService serv)
         {
             _task = task;
             _editContent = task.Content;
